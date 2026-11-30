@@ -1,5 +1,6 @@
 package com.primenready.spring.dto.request;
 
+import com.primenready.spring.validation.StrongPassword;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,7 +22,7 @@ public class CreateUserRequest {
     private String email;
 
     @NotBlank(message = "A jelszó megadása kötelező")
-    @Size(min = 6, message = "A jelszó legalább 6 karakter hosszú")
+    @StrongPassword(minLength = 8)
     private String password;
 
     @NotNull(message = "Az életkor megadása kötelező")

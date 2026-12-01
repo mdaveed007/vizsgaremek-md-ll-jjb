@@ -1,4 +1,4 @@
-# Vizsgaremek - Beefy
+# Prime & Ready
 
 Egy alkalmazás, mely modernizálja a steak rendelését, és fogyasztását.
 
@@ -11,7 +11,7 @@ Egy alkalmazás, mely modernizálja a steak rendelését, és fogyasztását.
 
 ## Tervezett Funkciók
 
-Az alkalmazást felhasználó típusoként két részre osztjuk: (Még nincs kész a második)
+Az alkalmazást felhasználó típusoként két részre osztjuk:
 
 ### Vendég funkciók (Kliens oldal)
 *   **Regisztráció és Biztonságos Bejelentkezés:** Felhasználói fiók létrehozása érvényes adatokkal.
@@ -24,7 +24,6 @@ Az alkalmazást felhasználó típusoként két részre osztjuk: (Még nincs ké
 ---
 
 ## Alkalmazott Technológiák
-*   **Frontend:**
-*   **Backend:**
-*   **Adatbázis:** MySQL
-*   **Tesztelés:**
+*   **Frontend:** Visual Studio Code, JavaScript, HTML5, CSS
+*   **Backend:** IntelliJ IDEA, 
+*   **Adatbázis:** MySQL, PhpMyAdmin, DBdiagram

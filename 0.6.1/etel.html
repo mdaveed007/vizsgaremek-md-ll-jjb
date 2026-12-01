@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime&Ready - Részletek</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="Prime&Ready.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="Prime&Ready.html">
+                <img src="logo.png" alt="Prime & Ready Logo" class="brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Prime&Ready.html">Vissza a kínálathoz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Rendelési opciók</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#elerhetoseg">Elérhetőség</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="regisztracio.html">Regisztráció</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row g-5 align-items-start">
+
+            <div class="col-md-5 text-center">
+                <div class="reszlet-kep-keret">
+                    <img id="huskep" src="" alt="Steak kép">
+                </div>
+                <h1 id="husnev" class="oldal-cim mt-4"></h1>
+            </div>
+
+            <div class="col-md-7">
+                <div class="reszlet-doboz">
+                    <p id="husleiras" class="reszlet-szoveg"></p>
+                    <div id="husar" class="reszlet-ar mb-4"></div>
+
+                    <h4 class="valaszto-cim mb-3">Válaszd ki a sütési fokozatot:</h4>
+                    <div class="sutes-racs mb-4">
+                        <div class="sutes-opcio" data-sutes="Rare" data-elotag="r">
+                            <span class="sutes-nev">Rare</span>
+                            <span class="sutes-alcim">Negyedig átsütött</span>
+                        </div>
+                        <div class="sutes-opcio aktiv" data-sutes="Medium Rare" data-elotag="mr">
+                            <span class="sutes-nev">Medium Rare</span>
+                            <span class="sutes-alcim">Félig átsütött</span>
+                        </div>
+                        <div class="sutes-opcio" data-sutes="Medium Well" data-elotag="mw">
+                            <span class="sutes-nev">Medium Well</span>
+                            <span class="sutes-alcim">Háromnegyedig</span>
+                        </div>
+                        <div class="sutes-opcio" data-sutes="Well Done" data-elotag="wd">
+                            <span class="sutes-nev">Well Done</span>
+                            <span class="sutes-alcim">Teljesen átsütött</span>
+                        </div>
+                    </div>
+
+                    <button id="kosarGomb" class="kosar-gomb" type="button">
+                        Kosárba teszem
+                    </button>
+                    <p id="kosarUzenet" class="kosar-uzenet mt-3"></p>
+                    <div id="kosarTartalom" class="kosar-lista mt-2"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="elerhetoseg" class="also-sav">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-6">
+                    <h5>ELÉRHETŐSÉG</h5>
+                    <ul>
+                        <li>jonas.janos.balazs@gmail.com</li>
+                        <li>06 20 555 0434</li>
+                        <li>7621 Pécs, Király utca 42.</li>
+                        <li>Nyitvatartás: H–V 10:00 – 22:00</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>RÓLUNK</h5>
+                    <ul>
+                        <li>A Prime&Ready története</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="Prime&Ready.js"></script>
+</body>
+</html>

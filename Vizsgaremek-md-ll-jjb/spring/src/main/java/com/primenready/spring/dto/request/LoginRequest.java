@@ -11,7 +11,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LoginRequest {
-    @NotBlank(message = "A felhasználó név vagy email cím megadása kötelező!")
+    @NotBlank(message = "A felhasználó név vagy email cím megadása kötelező")
     private String usernameOrEmail;
 
     @NotBlank(message = "A jelszó megadása kötelező")

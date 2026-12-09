@@ -316,3 +316,36 @@ label[for="felhasznalonev"] {
   color: var(--barna);
   font-weight: 700;
 }
+
+/* Bejelentkezés és regisztráció gombok */
+
+#bejelentkezesGomb,
+#regisztracioGomb {
+  display: block;
+  margin: 12px auto 0 auto;
+  background-color: var(--sárga);
+  color: var(--barna);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 36px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  transition: 0.2s;
+}
+
+#bejelentkezesGomb:hover,
+#regisztracioGomb:hover {
+  background-color: var(--piros);
+  color: var(--fehér);
+}
+
+#bejelentkezesUzenet,
+#regisztracioUzenet {
+  text-align: center;
+  color: var(--piros);
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 14px;
+}

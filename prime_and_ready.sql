@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: localhost:8889
--- Létrehozás ideje: 2026. Dec 07. 08:32
+-- Létrehozás ideje: 2026. Dec 21. 13:13
 -- Kiszolgáló verziója: 5.7.24
 -- PHP verzió: 8.3.1
 
@@ -22,6 +22,51 @@ SET time_zone = "+00:00";
 --
 CREATE DATABASE IF NOT EXISTS `prime_and_ready` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
 USE `prime_and_ready`;
+
+DELIMITER $$
+--
+-- Eljárások
+--
+DROP PROCEDURE IF EXISTS `get_active_user_by_id`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_active_user_by_id` (IN `idIN` INT)   SELECT *
+FROM users
+WHERE id = idIN
+AND is_deleted = 0$$
+
+DROP PROCEDURE IF EXISTS `get_active_user_by_username`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_active_user_by_username` (IN `usernameIN` VARCHAR(50))   SELECT *
+FROM users
+WHERE username = usernameIN
+AND is_deleted = 0$$
+
+DROP PROCEDURE IF EXISTS `get_active_user_by_username_or_email`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_active_user_by_username_or_email` (IN `usernameIN` VARCHAR(50), IN `emailIN` VARCHAR(50))   SELECT *
+FROM users
+WHERE (username = usernameIN OR email = emailIN)
+AND is_deleted = 0$$
+
+DROP PROCEDURE IF EXISTS `get_all_active_users`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_all_active_users` ()   SELECT *
+FROM users
+WHERE is_deleted = 0$$
+
+DROP PROCEDURE IF EXISTS `user_exists_by_email`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `user_exists_by_email` (IN `emailIN` VARCHAR(50))   SELECT EXISTS(
+	SELECT 1
+	FROM users
+    WHERE email = emailIN
+    AND is_deleted = 0
+) AS user_exists$$
+
+DROP PROCEDURE IF EXISTS `user_exists_by_username`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `user_exists_by_username` (IN `usernameIN` VARCHAR(50))   SELECT EXISTS(
+    SELECT 1
+    FROM users
+    WHERE username = usernameIN
+    AND is_deleted = 0
+) AS user_exists$$
+
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -172,9 +217,9 @@ CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
   `email` varchar(50) NOT NULL,
-  `password` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
   `age` int(11) NOT NULL,
-  `role` enum('user','editor','admin') NOT NULL,
+  `role` enum('user','admin') NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `deleted_at` datetime DEFAULT CURRENT_TIMESTAMP,

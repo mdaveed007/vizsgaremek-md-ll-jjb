@@ -29,8 +29,8 @@ public class Products {
     @Column(name = "price", nullable = false, columnDefinition = "DECIMAL")
     private Double price;
 
-    @Column(name = "stock_quantity", nullable = false)
-    private Integer stockQuantity;
+    @Column(name = "quantity", nullable = false)
+    private Integer quantity;
 
     @Column(name = "is_active", nullable = false, columnDefinition = "TINYINT")
     private Boolean isActive;
